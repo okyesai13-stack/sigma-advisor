@@ -3,6 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 // Mirrors public.credit_cost / refresh_credits in the database.
 export const DAILY_CREDITS = 5;
+export const SIGNUP_WELCOME_CREDITS = 100;
 export const PLANS = {
   free: { name: "Free", price: 0, monthlyCredits: 0 },
   pro: { name: "Pro", price: 20, monthlyCredits: 100 },
@@ -26,6 +27,7 @@ export const CREDIT_PACKS = [
 ];
 
 export const ACTION_LABELS: Record<string, string> = {
+  signup_welcome: "Welcome credits",
   convene: "Ran all agents",
   agent_rerun: "Re-ran an agent",
   stress_test: "Stress test",
@@ -35,20 +37,21 @@ export const ACTION_LABELS: Record<string, string> = {
   coupon_pro: "Coupon: Pro activated",
 };
 
-export interface Balances { daily: number; monthly: number; topup: number }
+export interface Balances { daily: number; monthly: number; welcome: number; topup: number }
 
-// Daily credits go first, then monthly, then top-ups. Returns null when the balance is too low.
+// Daily, monthly, welcome, then top-up credits are spent in order.
 export function applySpend(b: Balances, cost: number): Balances | null {
-  if (b.daily + b.monthly + b.topup < cost) return null;
+  if (b.daily + b.monthly + b.welcome + b.topup < cost) return null;
   let left = cost;
   const d = Math.min(left, b.daily); left -= d;
   const m = Math.min(left, b.monthly); left -= m;
-  return { daily: b.daily - d, monthly: b.monthly - m, topup: b.topup - left };
+  const w = Math.min(left, b.welcome); left -= w;
+  return { daily: b.daily - d, monthly: b.monthly - m, welcome: b.welcome - w, topup: b.topup - left };
 }
 
 export interface CreditRow {
   plan: PlanId; daily_balance: number; daily_reset_at: string; monthly_balance: number;
-  monthly_reset_at: string; topup_balance: number; upgrade_requested_at: string | null;
+  monthly_reset_at: string; welcome_balance: number; topup_balance: number; upgrade_requested_at: string | null;
 }
 
 const EVT = "credits:changed";
@@ -65,7 +68,7 @@ export function useCredits() {
     window.addEventListener(EVT, load);
     return () => window.removeEventListener(EVT, load);
   }, [load]);
-  const total = credits ? credits.daily_balance + credits.monthly_balance + credits.topup_balance : 0;
+  const total = credits ? credits.daily_balance + credits.monthly_balance + credits.welcome_balance + credits.topup_balance : 0;
   return { credits, total, reload: load };
 }
 

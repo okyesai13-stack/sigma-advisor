@@ -1760,6 +1760,7 @@ export type Database = {
           updated_at: string
           upgrade_requested_at: string | null
           user_id: string
+          welcome_balance: number
         }
         Insert: {
           created_at?: string
@@ -1772,6 +1773,7 @@ export type Database = {
           updated_at?: string
           upgrade_requested_at?: string | null
           user_id: string
+          welcome_balance?: number
         }
         Update: {
           created_at?: string
@@ -1784,6 +1786,7 @@ export type Database = {
           updated_at?: string
           upgrade_requested_at?: string | null
           user_id?: string
+          welcome_balance?: number
         }
         Relationships: []
       }
@@ -2023,6 +2026,7 @@ export type Database = {
           updated_at: string
           upgrade_requested_at: string | null
           user_id: string
+          welcome_balance: number
         }
         SetofOptions: {
           from: "*"
@@ -2071,6 +2075,7 @@ export type Database = {
           updated_at: string
           upgrade_requested_at: string | null
           user_id: string
+          welcome_balance: number
         }
         SetofOptions: {
           from: "*"
@@ -2143,6 +2148,7 @@ export type Database = {
           updated_at: string
           upgrade_requested_at: string | null
           user_id: string
+          welcome_balance: number
         }
         SetofOptions: {
           from: "*"

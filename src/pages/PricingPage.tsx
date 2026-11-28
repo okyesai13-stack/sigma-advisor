@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import Seo from "@/components/Seo";
-import { ACTION_LABELS, CREDIT_COSTS, CREDIT_PACKS, DAILY_CREDITS, PLANS, notifyCreditsChanged, useCredits } from "@/lib/credits";
+import { ACTION_LABELS, CREDIT_COSTS, CREDIT_PACKS, DAILY_CREDITS, PLANS, SIGNUP_WELCOME_CREDITS, notifyCreditsChanged, useCredits } from "@/lib/credits";
 
 const PricingPage = () => {
   const { credits } = useCredits();
@@ -38,7 +38,7 @@ const PricingPage = () => {
 
 
   const plans = [
-    { id: "free", features: [`${DAILY_CREDITS} AI credits every day`, "All six agents", "Whiteboard and pitch deck"] },
+    { id: "free", features: [`${SIGNUP_WELCOME_CREDITS} one-time welcome credits for new accounts`, `${DAILY_CREDITS} AI credits every day`, "All six agents", "Whiteboard and pitch deck"] },
     { id: "pro", features: [`${PLANS.pro.monthlyCredits} AI credits every month`, `Plus ${DAILY_CREDITS} credits every day`, "Everything in Free", "Buy extra credit packs"] },
   ] as const;
 
@@ -48,7 +48,7 @@ const PricingPage = () => {
       <div>
         <p className="eyebrow">Pricing</p>
         <h1 className="font-display text-3xl font-semibold">Plans and AI credits</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Every AI action uses credits. Daily credits are used first, then monthly, then top-ups.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Every AI action uses credits. Daily credits are used first, then monthly, welcome, and top-up credits.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">

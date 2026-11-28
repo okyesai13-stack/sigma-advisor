@@ -1,5 +1,8 @@
 # Redesign roadmap
 
+- [x] Grant new accounts 100 one-time welcome credits and preserve existing daily, monthly, and purchased balances
+- [x] Display the welcome balance and include it in server-authorized credit spending
+
 - [x] Redesign landing, authentication/recovery, setup and Sigma with the premium Planz design language
 - [x] Verify public interactions, unsaved guided form behavior, isolated session-state presentation and mobile/desktop layouts (78 regression tests passed)
 - [ ] Verify signed-in authentication, saved briefs and live specialist findings (blocked: externally managed authentication)

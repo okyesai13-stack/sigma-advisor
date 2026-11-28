@@ -13,6 +13,7 @@ const CreditBadge = () => {
   const rows = [
     { label: "Daily", value: credits.daily_balance, note: `Resets ${when(credits.daily_reset_at)}` },
     { label: "Monthly", value: credits.monthly_balance, note: credits.plan === "pro" ? `Resets ${when(credits.monthly_reset_at)}` : "Pro plan only" },
+    { label: "Welcome", value: credits.welcome_balance, note: "One-time grant · Never expires" },
     { label: "Top-up", value: credits.topup_balance, note: "Never expires" },
   ];
   return (
