@@ -1,5 +1,7 @@
 # Redesign roadmap
 
+- [ ] Repair invitation-token handoff, auto-accept after sign-in, and open the invited workspace
+
 - [x] Clear stale AI-service 402 blocks and prevent cached preflight errors from renewing them
 
 - [x] Grant new accounts 100 one-time welcome credits and preserve existing daily, monthly, and purchased balances
