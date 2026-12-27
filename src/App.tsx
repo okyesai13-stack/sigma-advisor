@@ -15,6 +15,8 @@ import AppLayout from "@/components/layout/AppLayout";
 
 // Pages
 import LandingNoAuth from "./pages/LandingNoAuth";
+import PrivacyPage from "./pages/PrivacyPage";
+import TermsPage from "./pages/TermsPage";
 import AuthPage from "./pages/AuthPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import SetupNoAuth from "./pages/SetupNoAuth";
@@ -50,6 +52,8 @@ const App = () => (
             <Routes>
               {/* Public routes */}
               <Route path="/" element={<LandingNoAuth />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/invite" element={<InvitationPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />

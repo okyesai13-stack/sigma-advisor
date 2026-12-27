@@ -96,18 +96,18 @@ const SigmaNoAuth = () => {
   };
 
   return (
-    <div className="min-h-full bg-background">
+    <div className="planz-landing lz-hero-grid min-h-full">
       <Seo
         title="AI Strategy Command Centre — Planz"
         description="Watch the six Planz AI agents — market research, competitor analysis, business plan, financial model, marketing strategy, and AI operations — work in parallel."
         path="/sigma"
         noindex
       />
-      <header className="border-b border-border bg-card/30">
-        <div className="px-6 h-14 flex items-center justify-between">
-          <span className="eyebrow">Step 2 of 2 — Strategy session</span>
+      <header className="border-b border-[#E8E8F0] bg-white/85 backdrop-blur-lg">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 md:px-8">
+          <span className="lz-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#7B8194]">Step 2 of 2 — Strategy session</span>
           {allDone && (
-            <Button onClick={() => navigate("/analysis")} size="sm">
+            <Button onClick={() => navigate("/analysis")} size="sm" className="h-8 rounded-lg bg-[#5B50F6] text-[12.5px] font-semibold text-white hover:bg-[#4A3FE3]">
               Open dossier <ArrowRight className="w-3.5 h-3.5" />
             </Button>
           )}

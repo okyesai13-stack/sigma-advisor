@@ -10,32 +10,32 @@
 /* Planz — charcoal surfaces and restrained AI violet */
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 220 15% 16%;
+    --background: 240 20% 98%;
+    --foreground: 230 27% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 220 15% 16%;
+    --card-foreground: 230 27% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 16%;
-    --primary: 251 89% 59%;
+    --popover-foreground: 230 27% 8%;
+    --primary: 244 90% 64%;
     --primary-foreground: 0 0% 100%;
-    --primary-hover: 251 70% 49%;
-    --primary-glow: 251 89% 65%;
-    --secondary: 210 16% 95%;
-    --secondary-foreground: 220 15% 22%;
-    --muted: 210 16% 94%;
-    --muted-foreground: 220 8% 43%;
-    --accent: 251 100% 97%;
-    --accent-foreground: 251 65% 43%;
-    --success: 153 66% 30%;
+    --primary-hover: 244 74% 57%;
+    --primary-glow: 244 90% 70%;
+    --secondary: 240 16% 95%;
+    --secondary-foreground: 222 11% 36%;
+    --muted: 240 18% 95%;
+    --muted-foreground: 222 11% 36%;
+    --accent: 244 100% 97%;
+    --accent-foreground: 244 74% 50%;
+    --success: 158 64% 34%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 91% 34%;
+    --warning: 38 92% 40%;
     --warning-foreground: 0 0% 100%;
-    --destructive: 0 72% 45%;
+    --destructive: 347 77% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 210 14% 89%;
-    --input: 210 14% 85%;
-    --ring: 251 89% 59%;
-    --radius: 0.5rem;
+    --border: 240 20% 92%;
+    --input: 240 20% 88%;
+    --ring: 244 90% 64%;
+    --radius: 0.75rem;
     --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
     --gradient-subtle: linear-gradient(180deg, hsl(var(--card)), hsl(var(--background)));
     --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--secondary)));
@@ -191,3 +191,79 @@
 .command-muted { color: hsl(var(--command-muted)); }
 .marketing-hero { background: hsl(var(--card)); }
 .form-step { animation: slideUp .22s ease-out both; }
+
+/* ---------- Planz Public Landing Page Design System ---------- */
+.planz-landing {
+  --lz-canvas: #FAFAFC;
+  --lz-surface: #FFFFFF;
+  --lz-border: #E8E8F0;
+  --lz-border-strong: #D4D4E4;
+  --lz-ink: #0F111A;
+  --lz-ink-secondary: #525866;
+  --lz-ink-muted: #7B8194;
+  --lz-indigo: #5B50F6;
+  --lz-indigo-hover: #4A3FE3;
+  --lz-dark: #0B0D14;
+  --lz-dark-surface: #121521;
+  --lz-dark-border: rgba(255, 255, 255, 0.08);
+  background-color: var(--lz-canvas);
+  color: var(--lz-ink);
+  font-family: 'Inter', 'Geist', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+.planz-landing h1,
+.planz-landing h2,
+.planz-landing h3,
+.planz-landing h4,
+.planz-landing .lz-display {
+  font-family: 'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.03em;
+}
+.planz-landing .lz-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+.lz-hero-grid {
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(91, 80, 246, 0.11), transparent 52%),
+    radial-gradient(rgba(15, 17, 26, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+.lz-dark-spotlight {
+  background-color: var(--lz-dark);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(91, 80, 246, 0.22), transparent 65%),
+    radial-gradient(circle at 82% 78%, rgba(124, 58, 237, 0.12), transparent 45%);
+}
+.lz-bento-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+.lz-bento-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(91, 80, 246, 0.11), transparent 65%);
+}
+.lz-bento-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(91, 80, 246, 0.55), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.lz-bento-card:hover::before,
+.lz-bento-card:hover::after {
+  opacity: 1;
+}
